@@ -1,4 +1,3 @@
-
 name: Android baseline build
 
 on:
@@ -20,64 +19,131 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
 
+    env:
+      ANDROID_NDK_VERSION: "28.2.13676358"
+      ANDROID_CMAKE_VERSION: "3.22.1"
+      AGY_BUNDLE_URL: "https://github.com/techjarves/Mobile-Harness/releases/download/runtime-2026.09.4/pocketdev-agy-arm64-2026.09.1.tar.zst"
+      AGY_BUNDLE_SHA256: "a659ab9188956fc4721ca86fb21b5118e0e489f47a5e02ae6b4f2fb423659d78"
+
     steps:
       - name: Check out source and submodules
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
           fetch-depth: 0
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: "17"
 
+      # android-actions/setup-android@v3 requested the removed `tools` package
+      # (`Failed to find package 'tools'`) and aborted before any build step.
+      # v4 no longer requests `tools`; it installs cmdline-tools + platform-tools.
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          cmdline-tools-version: "15859902"
+          accept-android-sdk-licenses: "true"
+          packages: "platform-tools"
 
       - name: Install Android build components
+        shell: bash
         run: |
-          sdkmanager --install \
-            "platform-tools" \
+          set -eo pipefail
+
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "Android SDK root: $SDK_ROOT"
+
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -maxdepth 4 -type f -name sdkmanager 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
+            echo "::error::sdkmanager was not found in the Android SDK setup"
+            ls -la "$SDK_ROOT" || true
+            find "$SDK_ROOT/cmdline-tools" -maxdepth 4 -name sdkmanager 2>/dev/null || true
+            exit 1
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+
+          # Accept licensing terms before installing any package.
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+
+          # Exact components required by app/build.gradle.kts.
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install \
             "platforms;android-36" \
             "build-tools;35.0.0" \
-            "ndk;28.2.13676358" \
-            "cmake;3.22.1"
-          yes | sdkmanager --licenses
+            "ndk;${ANDROID_NDK_VERSION}" \
+            "cmake;${ANDROID_CMAKE_VERSION}"
+
+          echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$SDK_ROOT/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Download Antigravity runtime bundle
+        shell: bash
         run: |
+          set -eo pipefail
           mkdir -p dist/runtime-bundles
-          curl --fail --location --retry 3 \
-            "https://github.com/techjarves/Mobile-Harness/releases/download/runtime-2026.09.4/pocketdev-agy-arm64-2026.09.1.tar.zst" \
-            --output dist/runtime-bundles/pocketdev-agy-arm64-2026.09.1.tar.zst
-          echo "a659ab9188956fc4721ca86fb21b5118e0e489f47a5e02ae6b4f2fb423659d78  dist/runtime-bundles/pocketdev-agy-arm64-2026.09.1.tar.zst" | sha256sum --check
+          BUNDLE="dist/runtime-bundles/pocketdev-agy-arm64-2026.09.1.tar.zst"
+          curl --fail --location --retry 3 --retry-delay 5 \
+            "$AGY_BUNDLE_URL" --output "$BUNDLE"
+          echo "${AGY_BUNDLE_SHA256}  ${BUNDLE}" | sha256sum --check
 
       - name: Verify build environment
+        shell: bash
         run: |
+          set -eo pipefail
           java -version
           ./gradlew --version
-          "$ANDROID_SDK_ROOT/cmake/3.22.1/bin/cmake" --version
-          test -x "$ANDROID_SDK_ROOT/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          "$SDK_ROOT/cmake/${ANDROID_CMAKE_VERSION}/bin/cmake" --version
+          test -x "$SDK_ROOT/ndk/${ANDROID_NDK_VERSION}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang"
+          test -d "$SDK_ROOT/platforms/android-36"
+          test -d "$SDK_ROOT/build-tools/35.0.0"
+          echo "All required Android SDK components are present."
 
       - name: Build online debug APK
-        run: ./gradlew --no-daemon --stacktrace :app:assembleOnlineDebug
+        shell: bash
+        run: ./gradlew --no-daemon --stacktrace --console=plain :app:assembleOnlineDebug
 
       - name: Verify APK
+        id: verify-apk
+        shell: bash
         run: |
+          set -eo pipefail
           APK="app/build/outputs/apk/online/debug/app-online-debug.apk"
-          test -s "$APK"
+          if [ ! -s "$APK" ]; then
+            APK="$(find app/build/outputs/apk -type f -name '*.apk' 2>/dev/null | head -n 1 || true)"
+          fi
+          if [ -z "$APK" ] || [ ! -s "$APK" ]; then
+            echo "::error::No non-empty APK was produced"
+            find app/build/outputs -maxdepth 5 -type f -name '*.apk' -ls 2>/dev/null || true
+            exit 1
+          fi
           ls -lh "$APK"
           sha256sum "$APK"
+          echo "apk_path=$APK" >> "$GITHUB_OUTPUT"
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: sats-mobile-studio-baseline-online-debug
-          path: app/build/outputs/apk/online/debug/app-online-debug.apk
+          path: ${{ steps.verify-apk.outputs.apk_path }}
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload build reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sats-mobile-studio-build-failure-logs
+          path: |
+            app/build/reports/
+            app/build/outputs/logs/
+          if-no-files-found: ignore
+          retention-days: 7
