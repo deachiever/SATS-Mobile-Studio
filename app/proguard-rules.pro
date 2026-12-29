@@ -1,1 +1,1 @@
-# Mobile Harness alpha: release shrinking is intentionally disabled.
+# SATS Mobile Studio: release shrinking is intentionally disabled.

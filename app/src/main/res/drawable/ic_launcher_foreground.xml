@@ -3,8 +3,28 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.68" android:scaleY="0.68">
-        <path android:fillColor="#F28C52" android:pathData="M22,26h47c10,0 18,8 18,18v20c0,10 -8,18 -18,18h-18l-12,11v-11h-17z" />
-        <path android:fillColor="#0B0E14" android:pathData="M39,43l-10,10 10,10 5,-5 -5,-5 5,-5zM56,43l-5,5 5,5 -5,5 5,5 10,-10z" />
+    <!-- Adaptive 108dp safe-zone emblem: SATS rounded studio tile + code chevrons + AI spark dot -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.88" android:scaleY="0.88">
+        <!-- Outer rounded studio container -->
+        <path
+            android:fillColor="#162845"
+            android:strokeColor="#38BDF8"
+            android:strokeWidth="2.8"
+            android:pathData="M36,24h36c6.6,0 12,5.4 12,12v36c0,6.6 -5.4,12 -12,12h-36c-6.6,0 -12,-5.4 -12,-12v-36c0,-6.6 5.4,-12 12,-12z" />
+        <!-- Left code chevron '<' -->
+        <path
+            android:fillColor="#38BDF8"
+            android:pathData="M45.5,40.5L33.5,52.5L45.5,64.5L49.5,60.5L41.5,52.5L49.5,44.5Z" />
+        <!-- Right code chevron '>' -->
+        <path
+            android:fillColor="#38BDF8"
+            android:pathData="M62.5,40.5L58.5,44.5L66.5,52.5L58.5,60.5L62.5,64.5L74.5,52.5Z" />
+        <!-- Center AI Emerald/Gold studio bar & spark -->
+        <path
+            android:fillColor="#34D399"
+            android:pathData="M54.8,39L49.2,66L53.2,66L58.8,39Z" />
+        <path
+            android:fillColor="#FBBF24"
+            android:pathData="M73,33m-3.2,0a3.2,3.2 0 1,1 6.4,0a3.2,3.2 0 1,1 -6.4,0" />
     </group>
 </vector>

@@ -7,6 +7,7 @@
     <string name="st_add_key_plus">+ Add key</string>
     <string name="st_allow_provider_fallbacks">Allow provider fallbacks</string>
     <string name="st_allow_provider_fallbacks_help">Turn off to use only the providers listed above.</string>
+    <string name="st_antigravity_auto_approve_title">Autonomous tool execution</string>
     <string name="st_antigravity_approval_warning">Antigravity runs with automatic tool approval. It can edit files and execute commands inside the selected project. Review generated changes before keeping them.</string>
     <string name="st_antigravity_model_id">Antigravity model ID</string>
     <string name="st_api_key_added_for">API key added for %1$s.</string>
@@ -108,7 +109,7 @@
     <string name="st_update_badge">UPDATE</string>
     <string name="st_update_channel">Update channel</string>
     <string name="st_update_channel_default">Default GitHub release</string>
-    <string name="st_update_channel_help">Debug builds only. Paste the temporary manifest URL from Cloudflare Tunnel, ngrok, or any HTTPS server hosting mobile-harness-update.json and a newer APK.</string>
+    <string name="st_update_channel_help">Debug builds only. Paste the temporary manifest URL from Cloudflare Tunnel, ngrok, or any HTTPS server hosting sats-mobile-studio-update.json and a newer APK.</string>
     <string name="st_update_channel_overridden">Overridden · debug only</string>
     <string name="st_use_and_check">Use &amp; check</string>
     <string name="st_use_custom_model_id">Use custom model ID:</string>

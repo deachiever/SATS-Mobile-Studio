@@ -7,6 +7,7 @@
     <string name="st_add_key_plus">+ कुंजी जोड़ें</string>
     <string name="st_allow_provider_fallbacks">प्रदाता फ़ॉलबैक की अनुमति दें</string>
     <string name="st_allow_provider_fallbacks_help">केवल ऊपर सूचीबद्ध प्रदाताओं का उपयोग करने के लिए बंद करें।</string>
+    <string name="st_antigravity_auto_approve_title">स्वचालित टूल निष्पादन</string>
     <string name="st_antigravity_approval_warning">Antigravity स्वचालित टूल अनुमोदन के साथ चलता है। यह चुने गए प्रोजेक्ट में फ़ाइलें संपादित कर सकता है और कमांड चला सकता है। बदलावों को रखने से पहले उनकी समीक्षा करें।</string>
     <string name="st_antigravity_model_id">Antigravity मॉडल ID</string>
     <string name="st_api_key_added_for">%1$s के लिए API कुंजी जोड़ी गई।</string>
@@ -108,7 +109,7 @@
     <string name="st_update_badge">अपडेट</string>
     <string name="st_update_channel">अपडेट चैनल</string>
     <string name="st_update_channel_default">डिफ़ॉल्ट GitHub रिलीज़</string>
-    <string name="st_update_channel_help">केवल डिबग बिल्ड के लिए। Cloudflare Tunnel, ngrok या mobile-harness-update.json और नया APK होस्ट करने वाले किसी भी HTTPS सर्वर का अस्थायी मैनिफ़ेस्ट URL चिपकाएँ।</string>
+    <string name="st_update_channel_help">केवल डिबग बिल्ड के लिए। Cloudflare Tunnel, ngrok या sats-mobile-studio-update.json और नया APK होस्ट करने वाले किसी भी HTTPS सर्वर का अस्थायी मैनिफ़ेस्ट URL चिपकाएँ।</string>
     <string name="st_update_channel_overridden">ओवरराइड किया गया · केवल डिबग</string>
     <string name="st_use_and_check">उपयोग करें और जाँचें</string>
     <string name="st_use_custom_model_id">कस्टम मॉडल ID उपयोग करें:</string>

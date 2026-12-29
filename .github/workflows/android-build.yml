@@ -1,21 +1,23 @@
-name: Android baseline build
+name: SATS Mobile Studio Android Build
 
 on:
   push:
     branches:
       - sats/phase-1
+      - sats/phase-2-rebrand
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: android-baseline-${{ github.ref }}
+  group: sats-mobile-studio-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-online-debug:
-    name: Build online debug APK
+    name: Test and build online debug APK
     runs-on: ubuntu-24.04
     timeout-minutes: 60
 
@@ -107,6 +109,10 @@ jobs:
           test -d "$SDK_ROOT/build-tools/35.0.0"
           echo "All required Android SDK components are present."
 
+      - name: Run JVM unit tests
+        shell: bash
+        run: ./gradlew --no-daemon --stacktrace --console=plain :app:testOnlineDebugUnitTest
+
       - name: Build online debug APK
         shell: bash
         run: ./gradlew --no-daemon --stacktrace --console=plain :app:assembleOnlineDebug
@@ -132,9 +138,20 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: sats-mobile-studio-baseline-online-debug
+          name: sats-mobile-studio-online-debug
           path: ${{ steps.verify-apk.outputs.apk_path }}
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload unit test reports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sats-mobile-studio-unit-test-reports
+          path: |
+            app/build/reports/tests/testOnlineDebugUnitTest/
+            app/build/test-results/testOnlineDebugUnitTest/
+          if-no-files-found: ignore
           retention-days: 14
 
       - name: Upload build reports on failure

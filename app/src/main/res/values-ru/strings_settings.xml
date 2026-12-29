@@ -7,6 +7,7 @@
     <string name="st_add_key_plus">+ Добавить ключ</string>
     <string name="st_allow_provider_fallbacks">Разрешить резервных провайдеров</string>
     <string name="st_allow_provider_fallbacks_help">Отключите, чтобы использовать только указанных выше провайдеров.</string>
+    <string name="st_antigravity_auto_approve_title">Автономное выполнение инструментов</string>
     <string name="st_antigravity_approval_warning">Antigravity работает с автоматическим одобрением инструментов. Он может изменять файлы и выполнять команды в выбранном проекте. Проверяйте изменения, прежде чем сохранять их.</string>
     <string name="st_antigravity_model_id">ID модели Antigravity</string>
     <string name="st_api_key_added_for">API-ключ для %1$s добавлен.</string>
@@ -108,7 +109,7 @@
     <string name="st_update_badge">ОБНОВЛЕНИЕ</string>
     <string name="st_update_channel">Канал обновлений</string>
     <string name="st_update_channel_default">Стандартный релиз GitHub</string>
-    <string name="st_update_channel_help">Только для отладочных сборок. Вставьте временный URL манифеста из Cloudflare Tunnel, ngrok или любого HTTPS-сервера, где размещены mobile-harness-update.json и более новый APK.</string>
+    <string name="st_update_channel_help">Только для отладочных сборок. Вставьте временный URL манифеста из Cloudflare Tunnel, ngrok или любого HTTPS-сервера, где размещены sats-mobile-studio-update.json и более новый APK.</string>
     <string name="st_update_channel_overridden">Переопределено · только отладка</string>
     <string name="st_use_and_check">Использовать и проверить</string>
     <string name="st_use_custom_model_id">Использовать свой ID модели:</string>

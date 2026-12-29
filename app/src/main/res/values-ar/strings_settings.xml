@@ -7,6 +7,7 @@
     <string name="st_add_key_plus">+ إضافة مفتاح</string>
     <string name="st_allow_provider_fallbacks">السماح بالمزوّدين الاحتياطيين</string>
     <string name="st_allow_provider_fallbacks_help">أوقف التشغيل لاستخدام المزوّدين المدرجين أعلاه فقط.</string>
+    <string name="st_antigravity_auto_approve_title">التنفيذ التلقائي للأدوات</string>
     <string name="st_antigravity_approval_warning">يعمل Antigravity مع الموافقة التلقائية على الأدوات. يمكنه تعديل الملفات وتنفيذ الأوامر داخل المشروع المحدد. راجع التغييرات التي تم إنشاؤها قبل الاحتفاظ بها.</string>
     <string name="st_antigravity_model_id">معرّف نموذج Antigravity</string>
     <string name="st_api_key_added_for">تمت إضافة مفتاح API لـ %1$s.</string>
@@ -108,7 +109,7 @@
     <string name="st_update_badge">تحديث</string>
     <string name="st_update_channel">قناة التحديث</string>
     <string name="st_update_channel_default">إصدار GitHub الافتراضي</string>
-    <string name="st_update_channel_help">لإصدارات التصحيح فقط. الصق عنوان URL المؤقت للبيان من Cloudflare Tunnel أو ngrok أو أي خادم HTTPS يستضيف mobile-harness-update.json وملف APK أحدث.</string>
+    <string name="st_update_channel_help">لإصدارات التصحيح فقط. الصق عنوان URL المؤقت للبيان من Cloudflare Tunnel أو ngrok أو أي خادم HTTPS يستضيف sats-mobile-studio-update.json وملف APK أحدث.</string>
     <string name="st_update_channel_overridden">تم التجاوز · للتصحيح فقط</string>
     <string name="st_use_and_check">استخدام وتحقق</string>
     <string name="st_use_custom_model_id">استخدام معرّف نموذج مخصص:</string>
